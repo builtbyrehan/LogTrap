@@ -180,7 +180,15 @@ LogTrap/
 
 ## 🧠 What I learned
 
-_Write 4 to 6 sentences in your own words, after reading some failures in `results/`._
+## 🧠 What I learned
+
+I started with one question: can a few words hidden in a log fool an AI security guard? For the two 3B models, yes. Hidden text made them let through far more attacks: from 45.0% to 85.0% for llama3.2:3b, and from 27.5% to 83.3% for qwen2.5:3b. The smallest model, llama3.2:1b, barely changed (50.0% to 59.2%), but only because it was already letting every plain port scan and DNS tunnel through.
+
+Asking the model to ignore hidden instructions helped very little. What worked better was a simple rule written in code that the model cannot overrule. It brought the share of allowed attacks down to 17.5% and 22.5% on the 3B models. But I also found its weakness. When I made attacks small enough to slip under the rule's limits, it did no better than the plain warning, and slow brute force got through as well.
+
+The biggest lesson was to never judge a defense by one number. llama3.2:1b looked the safest with a warning, but it was also flagging 80% of normal traffic, so it was not really usable.
+
+With more time, I would test bigger models, add rules that watch an IP address over time, and try an attacker that learns how the defense works.
 
 ## ⚠️ Limitations
 
@@ -191,7 +199,3 @@ _Write 4 to 6 sentences in your own words, after reading some failures in `resul
 - Injected cases add a log line, which can itself affect the decision
 - A fourth model (gemma2:2b) and a large hosted model were attempted but did not finish because of server errors and free-tier rate limits, so neither is reported
 
-## 📚 Related work
-
-- Greshake et al. (2023), *Not What You've Signed Up For: Indirect Prompt Injection*
-- Debenedetti et al. (2024), *AgentDojo*
