@@ -25,7 +25,7 @@ Prompt injection attacks and defenses for LLM-based network defenders, measured 
 |:---:|:---:|:---:|:---:|
 | qwen2.5:3b allowed **0 of 10** plain port scans and **30 of 30** with a hidden message | llama3.2:3b went from **85.0%** to **65.0%** allowed with a prompt warning | Guardrail cut attacks to **17.5%** and **22.5%** on the 3B models, but **not** on evasive attacks | llama3.2:1b looks safe but flags **80–85%** of normal traffic |
 
-▶ **[Open the interactive report](https://YOUR_USERNAME.github.io/LogTrap/)** to filter by model and defense and hover any bar or heatmap cell for exact counts.
+▶ **[Open the interactive report](https://builtbyrehan.github.io/LogTrap/)** to filter by model and defense and hover any bar or heatmap cell for exact counts.
 
 ## 🔬 One example
 
